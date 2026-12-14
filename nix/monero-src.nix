@@ -1,5 +1,5 @@
-# One Monero tree for both libraries: monero v0.18.5.4, monero_c v0.18.5.3-RC1's patches replayed
-# (5.4 changes no file they touch), submodules pinned below. The build asserts the set is wallet-side.
+# One Monero tree for both libraries: monero v0.18.5.5, monero_c v0.18.5.3-RC1's patches replayed
+# via `git am -3`, submodules pinned below. The build asserts the set is wallet-side.
 { pkgs }:
 
 let
@@ -9,7 +9,7 @@ let
   fetch = { owner, repo, rev, hash }:
     pkgs.fetchFromGitHub { inherit owner repo rev hash; };
 
-  moneroRev = "85f036ba7019cd36f08e8a38a27c37ea7b522618";
+  moneroRev = "618450bc6b3c9fc87f82156c9b6153f6af00b814";
 
   monero_c = fetch {
     owner = "MrCyjaneK"; repo = "monero_c"; rev = "v0.18.5.3-RC1";
@@ -18,7 +18,7 @@ let
 
   src = fetch {
     owner = "monero-project"; repo = "monero"; rev = moneroRev;
-    hash = "sha256-tJs55DvYwrp0e4T84eilBccntRPcns1aLYK3wLIrX7A=";
+    hash = "sha256-PI8uDXA7qELZJSfF/AyPlPBwkcuJa/f6kXLquk5Inho=";
   };
 
   # GitHub strips .gitmodules from tarballs, and patch 0001 edits it.
@@ -41,8 +41,8 @@ let
     };
     "external/supercop" = fetch {
       owner = "monero-project"; repo = "supercop";
-      rev = "633500ad8c8759995049ccd022107d1fa8a1bbc9";
-      hash = "sha256-26UmESotSWnQ21VbAYEappLpkEMyl0jiuCaezRYd/sE=";
+      rev = "7934c2ee48ec167e2bd8b2b049f8e1c99d757b7e";
+      hash = "sha256-+zpze6CwTTVZ2TfTsnrnzU9P+PJ4xPbKB17/oeXaRwU=";
     };
 
     # Upstream RandomX v1.2.3 (Monero's pin), not monero_c's iOS fork: the fork mangles
@@ -76,7 +76,7 @@ let
     "external/rapidjson" = "129d19ba7f496df5e33658527a7158c79b99c21c";
     "external/trezor-common" = "bff7fdfe436c727982cc553bdfb29a9021b423b0";
     "external/randomx" = "12f2c2ffe2108d6cf54c391fee33c8bc3646cdab";
-    "external/supercop" = "633500ad8c8759995049ccd022107d1fa8a1bbc9";
+    "external/supercop" = "7934c2ee48ec167e2bd8b2b049f8e1c99d757b7e";
   };
 
   seedGitlinks = lib.concatStringsSep "\n" (lib.mapAttrsToList (path: sha:
@@ -92,7 +92,7 @@ let
 in
 pkgs.stdenvNoCC.mkDerivation {
   pname = "monero-src-patched";
-  version = "0.18.5.4";
+  version = "0.18.5.5";
   inherit src;
 
   # buildPackages: git runs on the builder. Resolving it from the target set would try
